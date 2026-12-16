@@ -155,8 +155,6 @@ function setMode(mode) {
   chooseFolderBtn.classList.toggle('hidden', mode === 'youtube');
   ytLinkInput.classList.toggle('hidden', mode === 'local');
 
-  if (mode === 'youtube' && !ytPlayer) {
-    loadYouTubeAPI(DEFAULT_YT_PLAYLIST_ID);
   }
   if (mode === 'local') {
     renderPlaylist();

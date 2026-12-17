@@ -11,13 +11,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Yatra+One&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
+    <!-- <link rel="stylesheet" href="cursor.css"> -->
     <link rel="stylesheet" href="mobile.css">
     
     <script src="https://kit.fontawesome.com/4963442c66.js" crossorigin="anonymous"></script>
     
   </head>
   
-  <body class="day-time night-time">
+ <div class="cursor"></div>
+
+  <body>
+
     <div id="loadingScreen">
       <div class="loader-div">
       <div class="loader-cassette">
@@ -55,10 +59,10 @@
       <div id="sourceInputContainer">
         <!-- Local mode: folder picker -->
         <input type="file" id="folderInput" webkitdirectory multiple hidden>
-        <button id="chooseFolderBtn">upload folder</button>
+        <button id="chooseFolderBtn" class="hidden">upload folder</button>
         
         <!-- YouTube mode: link paste input (hidden by default) -->
-        <div id="ytLinkInput" class="yt-link-input hidden">
+        <div id="ytLinkInput" class="yt-link-input">
           <input type="text" id="ytPlaylistUrl" placeholder="paste playlist link...">
           <button id="loadYtPlaylistBtn" class="mode-btn"><i class="fa-solid fa-download"></i></button>
         </div>

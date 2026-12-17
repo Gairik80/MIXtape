@@ -1,9 +1,24 @@
+const cursor = document.querySelector('.cursor');
+
+        document.addEventListener('mousemove', e => {
+            cursor.setAttribute("style", "top: "+(e.pageY - 10)+"px; left: "+(e.pageX - 10)+"px;")
+        })
+
+        document.addEventListener('click', () => {
+            cursor.classList.add("expand");
+
+            setTimeout(() => {
+                cursor.classList.remove("expand");
+            }, 500)
+        })
+
+theme();
+
 window.addEventListener('load', () => {
   const loadingScreen = document.getElementById('loadingScreen');
   setTimeout(() => {
     loadingScreen.classList.add('hidden');
-  }, 1200); // small delay so it doesn't feel instant/jarring
-  theme();  // changes theme on page reload
+  }, 300);
 });
 
 // --- Place time ---
@@ -258,7 +273,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-setMode('youtube'); // Default mode is set to youtube on page load
+window.addEventListener('load', () => setMode('youtube'));
 
 
 // --- BUTTON CONTROLS --------------------------------------------------------------------------

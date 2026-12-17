@@ -169,7 +169,7 @@ function setMode(mode) {
   // Swap which input is visible
   chooseFolderBtn.classList.toggle('hidden', mode === 'youtube');
   ytLinkInput.classList.toggle('hidden', mode === 'local');
-
+  
   if (mode === 'youtube' && !ytPlayer) {
     loadYouTubeAPI(DEFAULT_YT_PLAYLIST_ID);
   }

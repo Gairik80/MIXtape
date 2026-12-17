@@ -49,8 +49,8 @@ body::before {
     rgba(0, 0, 0, 0.6) 100% 
   );
 }
-.day-time{  background-image: url(Images/day_mode_background.png);}
-.night-time{  background-image: url(Images/night_mode_background.png);}
+.day-time{  background-image: url(Images/day_mode_background.webp);}
+.night-time{  background-image: url(Images/night_mode_background.webp);}
 
 h1{ margin: 2.5svh; margin-top: 7.5svh; }
 h3{ font-size: 1.5rem; }
@@ -489,7 +489,7 @@ button:hover{ border-color: antiquewhite; }
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-image: url(Images/back.jpg); background-size: cover; background-position: center;
+  background-image: url(Images/back.webp); background-size: cover; background-position: center;
   
   display: flex;  align-items: center;  justify-content: center;
   

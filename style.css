@@ -415,8 +415,8 @@ button:hover{ border-color: antiquewhite; }
 
 /* VOLUME BAR ---------------------------------------------------------------------*/
 .Volume{
-  position: absolute;
-  left: 50%; top: 72.5svh;   scale: 0.85;
+  position: relative; transform: translateY(175px);
+  scale: 0.85;
   
   box-shadow: 0px 0px 20px rgba( 0, 0, 0, 0.25);
   backdrop-filter: blur(25px);
@@ -623,3 +623,5 @@ footer{
   /* padding: 1rem; */
   clip-path: circle(50% at 25% 50%);
 }
+
+/* ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */

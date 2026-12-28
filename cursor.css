@@ -2,30 +2,18 @@
 
 .cursor {
     width: 10px;    height: 10px;
-    border: 10px solid black;    border-radius: 50%;
+    background-color: white;
+    border: 5px solid white;    border-radius: 5%;
     position: absolute;
     pointer-events: none; /* Prevents the cursor from blocking clicks */
     
-    transition-duration: 100ms;
-    transition-timing-function: ease-out;
-    
     z-index: 9999; /* Ensure the cursor is on top of other elements */
 }
-.cursor::after {
-    content: "";
-    width: 10px;    height: 10px;
-    position: absolute;
-    border: 5px solid antiquewhite;    border-radius: 50%;
-
-    top: -5px;    left: -5px;
-}
-
 .expand{
-    border-color: antiquewhite;
-    animation: grow .25s forwards;
+    animation: turn .25s forwards;
 }
-@keyframes grow {
-    0%      { transform: scale(1); opacity: 1;}
-    25%     { transform: scale(0.5); opacity: 1;}
-    100%    { transform: scale(2); opacity: 0; }
+@keyframes turn {
+    0%      { background-color: transparent; border-radius: 0%;}
+    50%     { background-color: transparent; border-radius: 50%;}
+    100%    { background-color: transparent; border-radius: 50%;}
 }

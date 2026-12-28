@@ -45,7 +45,11 @@ function enter(code) {
       const msg = d.data();
       const bubble = document.createElement('div');
       const name = document.createElement('small');
-      name.textContent = msg.name || 'Someone';
+      const pfp = document.createElement('img');
+      pfp.src = msg.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(msg.name || 'User');
+      pfp.alt = '';
+      pfp.referrerPolicy = 'no-referrer'; // Google photos can fail to load without this
+      name.append(pfp, msg.name || 'Someone');
       bubble.append(name, msg.text); // added as text, so no HTML injection
       if (msg.uid === auth.currentUser?.uid) bubble.className = 'sent';
       return bubble;
@@ -87,7 +91,7 @@ $('send').onsubmit = async (e) => {
   const text = $('text').value.trim();
   if (!text) return;
   $('text').value = '';
-  const { uid, displayName } = auth.currentUser;
+  const { uid, displayName, photoURL } = auth.currentUser;
   addDoc(collection(db, 'rooms', room, 'messages'),
-    { text, uid, name: displayName, createdAt: serverTimestamp() }).catch(fail);
+    { text, uid, name: displayName, photoURL, createdAt: serverTimestamp() }).catch(fail);
 };

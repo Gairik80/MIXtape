@@ -24,7 +24,8 @@ function show() {
   $('lobby').hidden = !user || !!room;
   $('messages').hidden = $('send').hidden = $('leave').hidden = !room;
   $('signout').hidden = !user;
-  $('title').textContent = room ? `Room ${room}` : 'महफ़िल';
+  $('room').hidden = !room;
+  $('room').textContent = room ? `Room ${room}` : 'महफ़िल';
   $('error').textContent = '';
 }
 

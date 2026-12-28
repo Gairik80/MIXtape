@@ -1,6 +1,6 @@
 ._btn,.room_btn{
   background-color: whitesmoke; color: black;
-  border: 2.5px solid white; border-radius: 8px;
+  border: 0px solid white; border-radius: 8px;
   height: 50px; width: fit-content; min-width: 150px; padding: 10px;
   font-family: 'Space-Mono', monospace; font-size: 1rem; cursor: pointer;
 }
@@ -57,8 +57,7 @@
   display: flex; align-items: center; gap: 8px; 
   padding: 8px;
 }
-#chat-bar { background-color: black; height: 4.5rem; }
-/* #chat-bar { border-bottom: 2px solid whitesmoke; } */
+#chat-bar { background-color: black; height: 4.5rem; border: none;}
 #chat-bar .room_btn { width: auto; }
 
 #chat-heading { display: flex; flex-direction: column; margin-right: auto; margin-left: 15px; }

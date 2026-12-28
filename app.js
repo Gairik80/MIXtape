@@ -98,9 +98,7 @@ modeLocalBtn.addEventListener('click', () => setMode('local'));
 modeYouTubeBtn.addEventListener('click', () => setMode('youtube'));
 
 // --- YOUTUBE SETUP ---------------------------------------------------------------
-// Must be a REAL public/unlisted playlist ID (34 chars, starts with "PL").
-// "RD..." mixes and private playlists won't work in an embedded player.
-const DEFAULT_YT_PLAYLIST_ID = 'PASTE_A_REAL_PLAYLIST_ID_HERE';
+const DEFAULT_YT_PLAYLIST_ID = 'https://youtube.com/playlist?list=PLC4dzH2q2JVg&si=XU47nhm2gumTRjzl';
 
 let pendingPlaylistId = DEFAULT_YT_PLAYLIST_ID;
 let errorSkips = 0;

@@ -97,37 +97,64 @@ const modeYouTubeBtn = document.getElementById('modeYouTube');
 modeLocalBtn.addEventListener('click', () => setMode('local'));
 modeYouTubeBtn.addEventListener('click', () => setMode('youtube'));
 
-// --- YOUTUBE SETUP ---
-function loadYouTubeAPI(playlistId) {
-  const tag = document.createElement('script');
-  tag.src = "https://www.youtube.com/iframe_api";
-  document.body.appendChild(tag);
+// --- YOUTUBE SETUP ---------------------------------------------------------------
+// Must be a REAL public/unlisted playlist ID (34 chars, starts with "PL").
+// "RD..." mixes and private playlists won't work in an embedded player.
+const DEFAULT_YT_PLAYLIST_ID = 'PASTE_A_REAL_PLAYLIST_ID_HERE';
 
-  window.onYouTubeIframeAPIReady = function () {
-    ytPlayer = new YT.Player('youtube-player', {
-      height: '1',
-      width: '1',
-      playerVars: {
-        listType: 'playlist',
-        list: playlistId
+let pendingPlaylistId = DEFAULT_YT_PLAYLIST_ID;
+let errorSkips = 0;
+let renderedYtList = '';
+
+const ytLinkInput = document.getElementById('ytLinkInput');
+const ytPlaylistUrlInput = document.getElementById('ytPlaylistUrl');
+const loadYtPlaylistBtn = document.getElementById('loadYtPlaylistBtn');
+
+// Set once, up front, so it can never be overwritten or missed
+window.onYouTubeIframeAPIReady = createYTPlayer;
+
+function loadYouTubeAPI() {
+  if (ytPlayer || document.getElementById('yt-api')) return; // never load twice
+
+  if (window.YT && YT.Player) {   // API already on the page
+    createYTPlayer();
+    return;
+  }
+  const tag = document.createElement('script');
+  tag.id = 'yt-api';
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.body.appendChild(tag);
+}
+
+function createYTPlayer() {
+  if (ytPlayer) return;
+  ytPlayer = new YT.Player('youtube-player', {
+    height: '1',
+    width: '1',
+    events: {
+      onReady: () => {
+        ytReady = true;
+        ytPlayer.setVolume(volumeSlider.value);
+        ytPlayer.cuePlaylist({ listType: 'playlist', list: pendingPlaylistId });
       },
-      events: {
-        onReady: () => { ytReady = true; },
-        onStateChange: onYTStateChange,
-        onError: onYTError
-      }
-    });
-  };
+      onStateChange: onYTStateChange,
+      onError: onYTError
+    }
+  });
 }
 
 function onYTError(event) {
   console.log('YouTube playback error code:', event.data);
-  nextBtn.click();
+  // 100 = removed/private, 101/150 = embedding blocked → skip that track.
+  // 2 = invalid playlist ID → skipping won't help, so don't.
+  if ([100, 101, 150].includes(event.data) && errorSkips < 5) {
+    errorSkips++;
+    isChangingSong = true;
+    ytPlayer.nextVideo();
+  }
 }
 
 function updateVinylLabel(videoId) {
-  // Guarded — #vinylLabel currently lives in a commented-out <footer>,
-  // so this becomes a no-op instead of throwing until it's restored.
   const label = document.getElementById('vinylLabel');
   if (!label) return;
   label.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
@@ -135,45 +162,88 @@ function updateVinylLabel(videoId) {
 
 function onYTStateChange(event) {
   const reels = document.querySelectorAll('.reel');
+
   if (event.data === YT.PlayerState.PLAYING) {
     reels.forEach(r => r.style.animationPlayState = 'running');
     setActiveButton(playBtn);
-    
+
     isChangingSong = false;
+    errorSkips = 0;
 
     const videoData = ytPlayer.getVideoData();
     nowPlaying.textContent = videoData.title;
     updateVinylLabel(videoData.video_id);
+
+    if (sourceMode === 'youtube') {
+      renderYtPlaylist();
+      highlightYtTrack();
+    }
   }
   else if (event.data === YT.PlayerState.PAUSED && !isChangingSong) {
     reels.forEach(r => r.style.animationPlayState = 'paused');
     setActiveButton(pauseBtn);
   }
+  else if (event.data === YT.PlayerState.CUED && sourceMode === 'youtube') {
+    renderYtPlaylist(); // playlist loaded but not playing yet
+  }
 }
 
+// --- YouTube tracks in the sidebar ---
 
-const DEFAULT_YT_PLAYLIST_ID = 'PLC4dzH2q2JVg'; // Example playlist ID
+async function ytTitle(id) {
+  if (ytTitleCache[id]) return ytTitleCache[id];
+  try {
+    const r = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
+    ytTitleCache[id] = (await r.json()).title;
+  } catch {
+    ytTitleCache[id] = 'Track';
+  }
+  return ytTitleCache[id];
+}
 
-const ytLinkInput = document.getElementById('ytLinkInput');
-const ytPlaylistUrlInput = document.getElementById('ytPlaylistUrl');
-const loadYtPlaylistBtn = document.getElementById('loadYtPlaylistBtn');
+function renderYtPlaylist() {
+  const ids = ytReady && ytPlayer.getPlaylist();
+  if (!ids || !ids.length) return;
+  if (ids.join() === renderedYtList) return; // already drawn
+  renderedYtList = ids.join();
 
+  playlistEl.innerHTML = '';
+  ids.forEach((id, i) => {
+    const li = document.createElement('li');
+    li.textContent = `Track ${i + 1}`;
+    li.addEventListener('click', () => {
+      isChangingSong = true;
+      ytPlayer.playVideoAt(i);
+      closeSidebarFn();
+    });
+    playlistEl.appendChild(li);
+    ytTitle(id).then(t => (li.textContent = t));
+  });
+  highlightYtTrack();
+}
+
+function highlightYtTrack() {
+  if (!ytReady) return;
+  const idx = ytPlayer.getPlaylistIndex();
+  [...playlistEl.children].forEach((li, i) => li.classList.toggle('active', i === idx));
+}
+
+// --- Mode switching ---
 function setMode(mode) {
   sourceMode = mode;
   modeLocalBtn.classList.toggle('active', mode === 'local');
   modeYouTubeBtn.classList.toggle('active', mode === 'youtube');
 
-  // player.pause();
-  // if (ytPlayer && ytReady) ytPlayer.pauseVideo();
-
-  // Swap which input is visible
   chooseFolderBtn.classList.toggle('hidden', mode === 'youtube');
   ytLinkInput.classList.toggle('hidden', mode === 'local');
-  
-  if (mode === 'youtube' && !ytPlayer) {
-    loadYouTubeAPI(DEFAULT_YT_PLAYLIST_ID);
+
+  if (mode === 'youtube') {
+    loadYouTubeAPI();
+    renderedYtList = '';   // force a redraw of the sidebar
+    renderYtPlaylist();
   }
   if (mode === 'local') {
+    renderedYtList = '';
     renderPlaylist();
   }
 }
@@ -185,8 +255,7 @@ function extractPlaylistId(url) {
 }
 
 loadYtPlaylistBtn.addEventListener('click', () => {
-  const url = ytPlaylistUrlInput.value.trim();
-  const playlistId = extractPlaylistId(url);
+  const playlistId = extractPlaylistId(ytPlaylistUrlInput.value.trim());
 
   if (!playlistId) {
     alert('Could not find a playlist ID in that link. Make sure it includes "?list=..."');
@@ -194,14 +263,44 @@ loadYtPlaylistBtn.addEventListener('click', () => {
   }
 
   player.pause();
+  errorSkips = 0;
+  renderedYtList = '';
 
-  if (!ytPlayer) {
-    loadYouTubeAPI(playlistId); // pass the ID through so it's ready once the API loads
+  if (ytReady) {
+    ytPlayer.loadPlaylist({ listType: 'playlist', list: playlistId, index: 0 });
   } else {
-    ytPlayer.loadPlaylist(playlistId);
+    pendingPlaylistId = playlistId; // used as soon as the player is ready
+    loadYouTubeAPI();
   }
 });
 
+const ytTitleCache = {};
+async function ytTitle(id) {
+  if (ytTitleCache[id]) return ytTitleCache[id];
+  try {
+    const r = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
+    ytTitleCache[id] = (await r.json()).title;
+  } catch { ytTitleCache[id] = 'Track'; }
+  return ytTitleCache[id];
+}
+
+function renderYtPlaylist() {
+  const ids = ytPlayer && ytPlayer.getPlaylist();
+  if (!ids || ids.join() === renderedYtList) return;
+  renderedYtList = ids.join();
+  playlistEl.innerHTML = '';
+  ids.forEach((id, i) => {
+    const li = document.createElement('li');
+    li.textContent = `Track ${i + 1}`;
+    li.addEventListener('click', () => {
+      isChangingSong = true;
+      ytPlayer.playVideoAt(i);
+      closeSidebarFn();
+    });
+    playlistEl.appendChild(li);
+    ytTitle(id).then(t => (li.textContent = t));
+  });
+}
 
 // MUSIC FOLDER PLAYER JS -------------------------------------------------------------
 const folderInput = document.getElementById('folderInput');

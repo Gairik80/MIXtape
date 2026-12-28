@@ -22,7 +22,7 @@
   font-size: 2.5rem; 
   cursor: pointer;
 }
-.signout_btn { background-color: transparent; }
+.signout_btn { background-color: transparent; color: whitesmoke; }
 .create_room_btn{ width:max-content;}
 .room_btn{ padding: 0; padding-inline: 15px; }
 /* closed: only the button size, no background */

@@ -29,7 +29,7 @@
   position: fixed; z-index: 1000;
   top: 50%; left: max(50%, min(calc(50% + 675px), calc(100% - 270px)));  transform: translate(-50%, -50%);
   width: 150px; height: 50px; overflow: hidden;
-  border-radius: 0.8rem; color: whitesmoke;
+  border: none; border-radius: 0.8rem; color: whitesmoke;
 
   transition: width 0.35s ease, height 0.35s ease, background-color 0.35s ease;
 }

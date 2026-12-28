@@ -22,7 +22,7 @@
   font-size: 2.5rem; 
   cursor: pointer;
 }
-.create_room_btn{ padding-inline: 100rem;}
+.create_room_btn{ width:max-content;}
 .room_btn{ padding: 0; padding-inline: 15px; }
 /* closed: only the button size, no background */
 #chat-window {

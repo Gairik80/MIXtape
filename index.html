@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Yatra+One&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
     <!-- <link rel="stylesheet" href="cursor.css"> -->
     <link rel="stylesheet" href="mobile.css">
     
@@ -44,10 +45,11 @@
       <div class="Heading">
         <h1>mix-टेप</h1>
       </div>
+      
+      <input type="file" id="folderInput" webkitdirectory multiple hidden>
+      
 
-    <input type="file" id="folderInput" webkitdirectory multiple hidden>
-    
-<div class="source-dropdown">
+  <div class="source-dropdown">
   <button id="sourceDropdownToggle" class="dropdown-toggle-btn"><i class="fa-solid fa-circle-chevron-right"></i></button>
   <div id="sourceDropdownPanel" class="dropdown-panel">
 
@@ -74,6 +76,7 @@
     <!-- Hidden YouTube player -->
     <div id="youtube-player"></div>
     
+  <div id="musicPlayerContainer">
     
     <div class="music-player"> 
       <div id="PlayerMain" class="Z2">
@@ -103,22 +106,56 @@
           <button id="next"><i class="fa-solid fa-forward"></i></button>
         </div>
 
-      </div>
-
-      <div class="Volume">
+        <div class="Volume">
           <div class="volume-control">
             Volume 
-          <span class="volume-icon" id="volumeIcon"></span>
-          -<input type="range" id="volumeSlider" min="0" max="100" value="70" style="transform: translateY(1.5px);">+
+            <span class="volume-icon" id="volumeIcon"></span>
+            -<input type="range" id="volumeSlider" min="0" max="100" value="70" style="transform: translateY(1.5px);">+
           </div>
-
+          
         </div>
-        <div class="extra-controls">
+        
+      </div>
+        <!-- <div class="extra-controls">
           <button id="shuffleBtn"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
-        </div>  
+        </div>   -->
       </div>
     </div>
      
+    <div id="chat-window">
+      <button id="chat-open" class="room_btn">Chat</button>
+
+      <div id="chat-content">
+        <div id="chat-bar">
+          <span id="chat-title">Btn</span>
+          <button class="room_btn" id="chat-leave" hidden>Leave</button>
+          <button class="room_btn" id="chat-signout" hidden>Sign out</button>
+          <button class="x_btn" id="chat-close">✕</button>
+        </div>
+
+        <div id="chat-login">
+          <button class="login_btn" id="chat-signin"><i class="fa-brands fa-google"></i></button>
+        </div>
+
+        <div id="chat-lobby" hidden>
+          <button id="chat-create">Create a room</button>
+          <form id="chat-join">
+            <input id="chat-code" placeholder="room code" maxlength="6">
+            <button>Join</button>
+          </form>
+        </div>
+
+        <div id="chat-messages" hidden></div>
+        <form id="chat-send" hidden>
+          <input id="chat-text" placeholder="say something nice" autocomplete="off">
+          <button>Send</button>
+        </form>
+        <div id="chat-error"></div>
+      </div>
+    </div>
+
+  </div>
+
     <!-- Toggle button -->
     <button id="playlistToggle" class="playlist-toggle"><div class="playlist-txt">☰ Playlist</div></button>
 
@@ -141,6 +178,7 @@
     </footer> -->
     
     <script src="app.js"></script>
+    <script type="module" src="chat.js"></script>
   
   </body>
   </html>

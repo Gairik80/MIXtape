@@ -43,16 +43,22 @@ function enter(code) {
   stop = onSnapshot(q, (snap) => {
     $('messages').replaceChildren(...snap.docs.map((d) => {
       const msg = d.data();
-      const bubble = document.createElement('div');
-      const name = document.createElement('small');
+      const row = document.createElement('div');
+      row.className = msg.uid === auth.currentUser?.uid ? 'row sent' : 'row';
+
       const pfp = document.createElement('img');
       pfp.src = msg.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(msg.name || 'User');
       pfp.alt = '';
-      pfp.referrerPolicy = 'no-referrer'; // Google photos can fail to load without this
-      name.append(pfp, msg.name || 'Someone');
-      bubble.append(name, msg.text); // added as text, so no HTML injection
-      if (msg.uid === auth.currentUser?.uid) bubble.className = 'sent';
-      return bubble;
+      pfp.referrerPolicy = 'no-referrer';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      const name = document.createElement('small');
+      name.textContent = msg.name || 'Someone';
+      bubble.append(name, msg.text);
+
+      row.append(pfp, bubble);
+      return row;
     }));
     $('messages').scrollTop = $('messages').scrollHeight;
   }, () => { $('error').textContent = 'Could not load messages.'; });

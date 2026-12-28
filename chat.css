@@ -59,7 +59,7 @@
 }
 #chat-bar { background-color: black; }
 /* #chat-bar { border-bottom: 2px solid whitesmoke; } */
-#chat-bar .room_btn { width: auto; height: 75px; }
+#chat-bar .room_btn { width: auto; min-height: 100px; }
 
 #chat-heading { display: flex; flex-direction: column; margin-right: auto; margin-left: 15px; }
 #chat-title { font-family: 'Yatra One', cursive; font-size: 2.5rem; line-height: 1.2; }

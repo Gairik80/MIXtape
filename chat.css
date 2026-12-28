@@ -36,7 +36,7 @@
 #chat-window [hidden] { display: none; }
 #chat-bar, #chat-send, #chat-join { 
   display: flex; align-items: center; gap: 8px; 
-  padding: 8px; background-color: black; 
+  padding: 8px; 
 }
 
 /* #chat-bar { border-bottom: 2px solid whitesmoke; } */

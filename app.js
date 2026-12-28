@@ -299,6 +299,74 @@ function renderYtPlaylist() {
     ytTitle(id).then(t => (li.textContent = t));
   });
 }
+// Youtube Progress Bar JS ------------------------------------------------------------
+const timeCurrent = document.getElementById('timeCurrent');
+const timeTotal = document.getElementById('timeTotal');
+let seeking = false;
+
+function fmtTime(s) {
+  if (!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60).toString().padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+function getTimes() {
+  if (sourceMode === 'local') {
+    return { cur: player.currentTime, dur: player.duration };
+  }
+  if (ytReady && typeof ytPlayer.getDuration === 'function') {
+    return { cur: ytPlayer.getCurrentTime(), dur: ytPlayer.getDuration() };
+  }
+  return { cur: 0, dur: 0 };
+}
+
+function setFill(pct) {
+  seekBar.style.setProperty('--pct', pct + '%');
+}
+
+function updateProgress() {
+  if (seeking) return;
+  const { cur, dur } = getTimes();
+
+  if (!dur || !isFinite(dur)) {
+    seekBar.value = 0;
+    setFill(0);
+    timeCurrent.textContent = '0:00';
+    timeTotal.textContent = '0:00';
+    return;
+  }
+
+  const pct = (cur / dur) * 100;
+  seekBar.value = pct * 10;      // slider range is 0–1000
+  setFill(pct);
+  timeCurrent.textContent = fmtTime(cur);
+  timeTotal.textContent = fmtTime(dur);
+}
+
+// One timer for both modes. YouTube has no "time update" event, so we poll.
+setInterval(updateProgress, 300);
+
+// While dragging: show where you'd land, but don't seek yet
+seekBar.addEventListener('input', () => {
+  seeking = true;
+  const { dur } = getTimes();
+  const pct = seekBar.value / 10;
+  setFill(pct);
+  if (dur) timeCurrent.textContent = fmtTime((pct / 100) * dur);
+});
+
+// On release: actually seek
+seekBar.addEventListener('change', () => {
+  const { dur } = getTimes();
+  if (dur && isFinite(dur)) {
+    const target = (seekBar.value / 1000) * dur;
+    if (sourceMode === 'local') player.currentTime = target;
+    else if (ytReady) ytPlayer.seekTo(target, true);
+  }
+  seeking = false;
+  seekBar.blur(); // so Space/arrow shortcuts keep working
+});
 
 // MUSIC FOLDER PLAYER JS -------------------------------------------------------------
 const folderInput = document.getElementById('folderInput');

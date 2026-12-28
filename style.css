@@ -276,6 +276,42 @@ button:hover{ border-color: antiquewhite; }
   transform: translateX(0);
 }
 
+/* SEEKING BAR ----------------------------------------------------------------- */
+.progress-control {
+  width: 75%; margin-inline: auto; padding: 8px; padding-inline: 24px; 
+  border: 2px solid transparent; border-radius: 1rem;
+  background-color: transparent; backdrop-filter: blur(15px);
+  
+  display: flex;  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+#seekBar {
+  flex: 1;
+  --pct: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #f2a54a var(--pct), rgba(255,255,255,.25) var(--pct));
+  outline: none;
+}
+#seekBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fbeed8;
+  cursor: pointer;
+}
+#seekBar::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #fbeed8;
+  cursor: pointer;
+}
 
 /* CHOOSE FOLDER ------------------------------------------------------------------*/
 #chooseFolderBtn{
@@ -442,9 +478,9 @@ button:hover{ border-color: antiquewhite; }
 #volumeSlider {
   -webkit-appearance: none;
   appearance: none;
-  background: antiquewhite;
+  background: rgba(255,255,255,.25);
   
-  width: 150px;  height: 2.5px;
+  width: 250px;  height: 5px;
   border-radius: 4px;
   
   outline: none;
@@ -461,7 +497,7 @@ button:hover{ border-color: antiquewhite; }
   height: 14px;
   border-radius: 50%;
   background: antiquewhite;
-  /* border: 1px solid antiquewhite; */
+  border: 1px solid antiquewhite;
   cursor: pointer;
   transition: transform 0.15s ease;
 }

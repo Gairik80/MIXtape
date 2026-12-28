@@ -93,6 +93,11 @@
           <audio id="player" controls></audio>
         </div>
       </div>  
+      <div class="progress-control">
+        <span id="timeCurrent">0:00</span>
+        <input type="range" id="seekBar" min="0" max="1000" value="0">
+        <span id="timeTotal">0:00</span>
+      </div>
       </div>
       
       <div id="Casette" class="Container">
@@ -105,14 +110,13 @@
           <button id="pause" class="pressed"><i class="fa-solid fa-pause"></i></button>
           <button id="next"><i class="fa-solid fa-forward"></i></button>
         </div>
-
+        
         <div class="Volume">
           <div class="volume-control">
             Volume 
             <span class="volume-icon" id="volumeIcon"></span>
             -<input type="range" id="volumeSlider" min="0" max="100" value="70" style="transform: translateY(1.5px);">+
           </div>
-          
         </div>
         
       </div>

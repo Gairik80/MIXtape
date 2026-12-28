@@ -49,8 +49,8 @@ body::before {
     rgba(0, 0, 0, 0.6) 100% 
   );
 }
-.day-time{  background-image: url(Images/day_mode_background.webp);}
-.night-time{  background-image: url(Images/night_mode_background.webp);}
+.day-time{  background-image: url(../Images/day_mode_background.webp);}
+.night-time{  background-image: url(../Images/night_mode_background.webp);}
 
 h1{ margin: 2.5svh; margin-top: 7.5svh; }
 h3{ font-size: 1.5rem; }
@@ -138,7 +138,7 @@ footer{
 
 /* THE CASETTE --------------------------------------------------------------------*/
 #Casette{
-    background-image: url(Images/casette.png);    background-size: cover;    background-position: center;
+    background-image: url(../Images/casette.png);    background-size: cover;    background-position: center;
     backdrop-filter: none;
     
     width: 420px;
@@ -153,7 +153,7 @@ footer{
     position: absolute;  z-index: -1;
     top: 87.5px; width: 70px; height: 70px; scale: 0.70;
     border-radius: 50%;
-    background-image: url(Images/reel2.png);    background-size: cover;
+    background-image: url(../Images/reel2.png);    background-size: cover;
   }
 
 .reel-left  { left: 85px;   animation: spin1 2s linear infinite;}
@@ -524,7 +524,7 @@ button:hover{ border-color: antiquewhite; }
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-image: url(Images/back.webp); background-size: cover; background-position: center;
+  background-image: url(../Images/back.webp); background-size: cover; background-position: center;
   
   display: flex;  align-items: center;  justify-content: center;
   

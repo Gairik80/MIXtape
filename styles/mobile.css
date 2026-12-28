@@ -11,8 +11,8 @@
     box-sizing: border-box;
   }
 
-  .day-time{  background-image: url(Images/mobile_day.png);}
-  .night-time{  background-image: url(Images/mobile_night.png);}
+  .day-time{  background-image: url(../Images/mobile_day.png);}
+  .night-time{  background-image: url(../Images/mobile_night.png);}
 
   header{
     margin-top: 2.5rem; margin-left: 1rem;

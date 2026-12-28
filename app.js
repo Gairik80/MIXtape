@@ -98,7 +98,7 @@ modeLocalBtn.addEventListener('click', () => setMode('local'));
 modeYouTubeBtn.addEventListener('click', () => setMode('youtube'));
 
 // --- YOUTUBE SETUP ---------------------------------------------------------------
-const DEFAULT_YT_PLAYLIST_ID = 'https://youtube.com/playlist?list=PLC4dzH2q2JVg&si=XU47nhm2gumTRjzl';
+const DEFAULT_YT_PLAYLIST_ID = 'PLC4dzH2q2JVg&si=XU47nhm2gumTRjzl';
 
 let pendingPlaylistId = DEFAULT_YT_PLAYLIST_ID;
 let errorSkips = 0;

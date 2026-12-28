@@ -6,8 +6,6 @@
 
 A retro cassette music player for the browser, with spinning reels, a vinyl record and live chat rooms.
 
-**[▶ Press play](https://mixtape-gairik80.vercel.app)**
-
 
 </div>
 

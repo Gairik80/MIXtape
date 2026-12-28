@@ -1,8 +1,8 @@
 iframe { border: none; }
 ._btn,.room_btn{
-  background-color: whitesmoke; color: black; backdrop-filter: blur(15px);
-  border: none; border-radius: 8px;
-  height: 50px; width: fit-content; min-width: 150px; padding: 10px;
+  background-color: whitesmoke; color: black;
+  border: 2px solid antiquewhite; border-radius: 8px;
+  height: 50px; width: 50px; padding: 10px;
   
   font-family: 'Space-Mono', monospace; font-size: 1rem; cursor: pointer;
 }
@@ -32,13 +32,13 @@ iframe { border: none; }
 #chat-window {
   position: fixed; z-index: 10;
   top: 50%; left: max(50%, min(calc(50% + 675px), calc(100% - 270px))); transform: translate(-50%, -50%);
-  width: 150px; height: 50px; overflow: hidden;
-  border: none; border-radius: 0.8rem; outline: none;
-  color: whitesmoke;
+  width: 50px; height: 50px; overflow: hidden;
+  border: none; border-radius: 0.75rem; outline: none;
+  background-color: transparent; color: whitesmoke;
 
   transition: width 0.35s ease, height 0.35s ease, background-color 0.35s ease;
 }
-
+#chat-window:hover { width: 150px; background-color: crimson; }
 #chat-window.open {
   width: min(500px, 94vw); height: min(775px, 92vh);
 
@@ -46,11 +46,14 @@ iframe { border: none; }
   backdrop-filter: blur(15px);
 }
 #chat-open { 
-  border: none; background-color: transparent; color: whitesmoke;
+  margin: auto; padding: 5px;
+  background-color: crimson;  color: whitesmoke;
+  border: 2.5px solid crimson;  box-shadow: none;
   font-size: 2rem; cursor: pointer;
 
   position: absolute; inset: 0; 
 }
+
 #chat-window.open #chat-open { display: none; }
 #chat-content {
   height: 100%; display: flex; flex-direction: column;
@@ -65,7 +68,7 @@ iframe { border: none; }
   display: flex; align-items: center; gap: 8px; 
   padding: 8px;
 }
-#chat-bar { background-color: black; height: 4.5rem; border: none;}
+#chat-bar { background-color: crimson; height: 4.5rem; border: none;}
 #chat-bar .room_btn { width: auto; }
 
 #chat-heading { display: flex; flex-direction: column; margin-right: auto; margin-left: 15px; }

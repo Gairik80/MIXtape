@@ -230,17 +230,16 @@ button:hover{ border-color: antiquewhite; }
 
 #player {  width: 0; scale: 0;}
 
-
 .source-dropdown {
   position: absolute; top:25%; left: 2.5%;
   /* display: inline-block; */
 }
 
 .dropdown-toggle-btn {
-  background: transparent;  backdrop-filter: blur(5px);
+  background: transparent; color: antiquewhite; backdrop-filter: blur(5px);
   border: 2.5px solid rgba( 0, 0, 0, 0);  border-radius: 8px;
 
-  font-family: 'Space-Mono', monospace; font-size: 1.75rem; color: antiquewhite;
+  font-family: 'Space-Mono', monospace; font-size: 1.75rem;
 
   height: 50px;
   padding-inline: 0rem;
@@ -249,7 +248,7 @@ button:hover{ border-color: antiquewhite; }
   transition: 0.25s;
 }
 .dropdown-toggle-btn:hover {
-  background-color: antiquewhite; color: #000; border: 2.5px solid antiquewhite;
+  background-color: antiquewhite; color: crimson; border: 2.5px solid antiquewhite;
 }
 
 .dropdown-panel {
@@ -293,7 +292,7 @@ button:hover{ border-color: antiquewhite; }
   appearance: none;
   height: 4px;
   border-radius: 4px;
-  background: linear-gradient(to right, #f2a54a var(--pct), rgba(255,255,255,.25) var(--pct));
+  background: linear-gradient(to right, crimson var(--pct), rgba(255,255,255,.25) var(--pct));
   outline: none;
 }
 #seekBar::-webkit-slider-thumb {
@@ -324,7 +323,7 @@ button:hover{ border-color: antiquewhite; }
   padding-inline: 1rem;
 }
 #chooseFolderBtn:hover{
-    background-color: antiquewhite; color: #222;
+    background-color: crimson; color: #222;
     transition: 0.25s;
   }
   
@@ -357,12 +356,12 @@ button:hover{ border-color: antiquewhite; }
   letter-spacing: 1px; font-size: 1rem; font-weight: 600;
   
   height: 50px; width: 200px;
-  border: 2px solid transparent;  border-radius: 2.5px;
+  border: 2px solid transparent;  border-radius: 1rem;
   cursor: pointer;
   
   transition: 0.25s;
 }
-.playlist-toggle:hover{ border: 2px solid antiquewhite; } 
+.playlist-toggle:hover{ border: 2.5px solid crimson; } 
 
 .playlist-sidebar {
   position: fixed;
@@ -604,8 +603,8 @@ button:hover{ border-color: antiquewhite; }
 }
 
 .mode-btn.active {
-  background-color: antiquewhite; color: #000;
-  border: 2px solid rgba( 255, 255, 255, 0.5);
+  background-color: crimson; color: antiquewhite;
+  border: 2px solid rgba( 255, 255, 255, 0);
 }
 
 .yt-link-input {
@@ -641,7 +640,7 @@ button:hover{ border-color: antiquewhite; }
 } 
 
 #loadYtPlaylistBtn:hover {
-  background-color: antiquewhite; color: #000;
+  background-color: crimson; color: antiquewhite;
   transition: 0.25s;
 }
 

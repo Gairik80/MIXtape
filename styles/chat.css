@@ -65,7 +65,7 @@ iframe { border: none; }
 }
 #chat-window [hidden] { display: none; }
 #chat-bar, #chat-send, #chat-join { 
-  display: flex; align-items: center; gap: 25px; 
+  display: flex; align-items: center; gap: 0px; 
   padding: 8px;
 }
 #chat-bar { background-color: crimson; height: 4.5rem; border: none;}

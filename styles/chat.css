@@ -2,7 +2,7 @@ iframe { border: none; }
 ._btn,.room_btn{
   background-color: whitesmoke; color: black;
   border: 2px solid antiquewhite; border-radius: 8px;
-  height: 50px; width: min-content; min-width: 50px; padding: 10px;
+  height: 50px; width: fit-content; min-width: 50px; padding: 10px;
   
   font-family: 'Space-Mono', monospace; font-size: 1rem; cursor: pointer;
 }

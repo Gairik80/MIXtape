@@ -1,4 +1,27 @@
 iframe { border: none; }
+
+/* THE WHOLE DIV ---------------------------------------------------------- */
+#chat-window {
+  position: absolute; z-index: 10;
+  top: 50%; left: max(50%, min(calc(50% + 675px), calc(100% - 270px))); transform: translate(-50%, -50%);
+  
+  width: 50px; height: 50px; overflow: hidden;
+  border: none; border-radius: 0.75rem; outline: none;
+  background-color: transparent; color: whitesmoke;
+
+  transition: width 0.35s ease, height 0.35s ease, background-color 0.35s ease;
+}
+#chat-window:hover { width: 150px; background-color: crimson; }
+#chat-window.open {
+  position: fixed; z-index: 10;
+  top: 50%; left: max(50%, min(calc(50% + 675px), calc(100% - 270px))); transform: translate(-50%, -50%);
+  
+  width: min(500px, 94vw); height: min(775px, 92vh);
+
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(15px);
+}
+#chat-window.open #chat-open { display: none; }
 #chat-window [hidden] { display: none; }
 
 /* Lobby settings --------------------------------------------------------------------------- */
@@ -40,23 +63,6 @@ iframe { border: none; }
 /* closed: only the button size, no background */
 #chat-login, #chat-lobby { margin: auto; text-align: center; }
 
-#chat-window {
-  position: fixed; z-index: 10;
-  top: 50%; left: max(50%, min(calc(50% + 675px), calc(100% - 270px))); transform: translate(-50%, -50%);
-  width: 50px; height: 50px; overflow: hidden;
-  border: none; border-radius: 0.75rem; outline: none;
-  background-color: transparent; color: whitesmoke;
-
-  transition: width 0.35s ease, height 0.35s ease, background-color 0.35s ease;
-}
-#chat-window:hover { width: 150px; background-color: crimson; }
-#chat-window.open {
-  width: min(500px, 94vw); height: min(775px, 92vh);
-
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(15px);
-}
-#chat-window.open #chat-open { display: none; }
 #chat-open { 
   margin: auto; padding: 5px;
   background-color: crimson;  color: whitesmoke;
@@ -104,3 +110,18 @@ iframe { border: none; }
 @media (max-width: 600px) {
   #chat-window { top: auto; bottom: 10px; transform: translateX(-50%); }
 }
+
+/* THE CLICK ME CLICK ME CLICK ME --------------------------------------------- */
+.signin-wrap {
+  position: relative;
+  width: 130px; height: 130px;
+  display: grid; place-items: center;
+}
+.signin-wrap .ring {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  animation: spin1 8s linear infinite;   /* spin1 is already in style.css */
+  pointer-events: none;                  /* clicks pass through to the button */
+}
+.ring path { fill: none; }
+.ring text { fill: whitesmoke; font: 14px 'Space Mono', monospace; }

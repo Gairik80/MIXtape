@@ -39,7 +39,9 @@ function leave() {
 function enter(code) {
   room = code;
   show();
+  let firstLoad = true;   // resets each time you join a room
   const q = query(collection(db, 'rooms', code, 'messages'), orderBy('createdAt'), limitToLast(25));
+
   stop = onSnapshot(q, (snap) => {
     $('messages').replaceChildren(...snap.docs.map((d) => {
       const msg = d.data();
@@ -61,7 +63,18 @@ function enter(code) {
       return row;
     }));
     $('messages').scrollTop = $('messages').scrollHeight;
-  }, () => { $('error').textContent = 'Could not load messages.'; });
+
+    const chatOpen = document.getElementById('chat-window').classList.contains('open');
+    if (!firstLoad && !chatOpen) {
+      snap.docChanges().forEach((change) => {
+        const msg = change.doc.data();
+        if (change.type === 'added' && msg.uid !== auth.currentUser?.uid) {
+          showToast(`${msg.name || 'Someone'}: ${msg.text}`);
+        }
+      });
+    }
+    firstLoad = false;
+  }, () => showToast('Could not load messages.', 'error'));
 }
 
 const fail = () => { $('error').textContent = 'Something went wrong. Try again.'; };

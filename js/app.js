@@ -148,7 +148,7 @@ function onYTError(event) {
   console.log('YouTube playback error code:', event.data);
 
   if (event.data === 2) {
-    alert("Couldn't load that playlist. Check that the link is correct and the playlist is Public or Unlisted.");
+    showToast("Couldn't load that playlist. Check that the link is correct and the playlist is Public or Unlisted.");
     return;
   }
   
@@ -159,7 +159,7 @@ function onYTError(event) {
       isChangingSong = true;
       ytPlayer.nextVideo();
     } else {
-      alert("This playlist can't be played here. It may be private, a YouTube Mix, or its videos block embedding.");
+      showToast("This playlist can't be played here. It may be private, a YouTube Mix, or its videos block embedding.");
     }
   }
 }
@@ -270,7 +270,7 @@ function loadPlaylistFromInput() {
   const playlistId = extractPlaylistId(ytPlaylistUrlInput.value.trim());
 
   if (!playlistId) {
-    alert('Could not find a playlist ID in that link. Make sure it includes "?list=..."');
+    showToast('Could not find a playlist ID in that link. Make sure it includes "?list=..."');
     return;
   }
 
@@ -389,7 +389,7 @@ folderInput.addEventListener('change', (e) => {
   const files = Array.from(e.target.files).filter(f => f.type.startsWith('audio/'));
 
   if (files.length === 0) {
-    alert('No audio files found in that folder.');
+    showToast('No audio files found in that folder.');
     return;
   }
 
@@ -716,3 +716,19 @@ document.addEventListener('keydown', (e) => {
       break;
   }
 });
+
+// Poor Man's TOAST
+function showToast(message, type = 'info') {
+  let box = document.getElementById('toast-box');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'toast-box';
+    box.setAttribute('aria-live', 'polite');
+    document.body.appendChild(box);
+  }
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;   // safe for user-typed text
+  box.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}

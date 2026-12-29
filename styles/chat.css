@@ -74,7 +74,7 @@ iframe { border: none; }
 
 #chat-bar, #chat-send, #chat-join { 
   display: flex; align-items: center; gap: 8px; 
-  padding: 0px;
+  padding: 10px;
 }
 #chat-bar { background-color: crimson; height: 4.5rem; border: none;}
 #chat-bar .room_btn { width: auto; }

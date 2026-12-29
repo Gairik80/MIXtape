@@ -2,7 +2,7 @@ iframe { border: none; }
 ._btn,.room_btn{
   background-color: whitesmoke; color: black;  box-shadow: none;
   border: none; border-radius: 8px;
-  aspect-ratio: auto;
+  aspect-ratio: auto; flex: 1;
   height: 50px; width: max-content; min-width: 50px; padding: 10px;
   
   font-family: 'Space Mono', monospace; font-size: 1rem; cursor: pointer;
@@ -26,7 +26,7 @@ iframe { border: none; }
 }
 .signout_btn { background-color: transparent; color: whitesmoke; }
 .create_room_btn{ width: 100%;}
-.room_btn{ padding: 0; padding-inline: 25px; }
+.room_btn{ padding: 0; padding-inline: 25px; min-width: 0; flex: 1;}
 /* closed: only the button size, no background */
 
 #chat-window {
@@ -64,9 +64,17 @@ iframe { border: none; }
   transition: opacity 0.2s 0.2s; 
 }
 #chat-window [hidden] { display: none; }
+#chat-lobby .create_room_btn { width: 100%; }
+#chat-lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(320px, 90%);   /* change this to make both rows wider or narrower */
+}
+
 #chat-bar, #chat-send, #chat-join { 
-  display: flex; align-items: center; gap: 0px; 
-  padding: 8px;
+  display: flex; align-items: center; gap: 8px; 
+  padding: 0px;
 }
 #chat-bar { background-color: crimson; height: 4.5rem; border: none;}
 #chat-bar .room_btn { width: auto; }

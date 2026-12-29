@@ -35,7 +35,7 @@ iframe { border: none; }
   cursor: pointer;
 }
 .signout_btn { background-color: transparent; color: whitesmoke; }
-.create_room_btn{ width: 100%;}
+.create_room_btn{ width: 150px;}
 .room_btn{ padding: 0; padding-inline: 25px; min-width: 0; flex: 1;}
 /* closed: only the button size, no background */
 #chat-login, #chat-lobby { margin: auto; text-align: center; }

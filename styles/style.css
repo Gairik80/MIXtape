@@ -52,8 +52,9 @@ body::before {
 .day-time{  background-image: url(../Images/day_mode_background.webp);}
 .night-time{  background-image: url(../Images/night_mode_background.webp);}
 
+.text {  overflow: hidden;}
 h1{ margin: 2.5svh; margin-top: 7.5svh; }
-h3{ font-size: 1.5rem; }
+h3{ font-size: 1.5rem; margin-top: 10px; margin-bottom: 12px; }
 
 header{
     position: absolute;
@@ -134,6 +135,16 @@ footer{
 @keyframes vinylSpin {
   from { transform: translateY(-50%) rotate(0deg); }
   to   { transform: translateY(-50%) rotate(360deg); }
+}
+#music_id_box { min-height: 225px; max-height: fit-content;}
+#playlistName { font-size: 2.5rem; line-height: 1; padding-bottom: 0; margin: 0; overflow: hidden; }
+#playlistMaker { display: block; opacity: 0.75; font-size: 0.8rem; text-decoration: underline; }
+
+#playlistName, .text .now-playing {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;  line-clamp: 2;
+  overflow: hidden;
 }
 
 /* THE CASETTE --------------------------------------------------------------------*/
@@ -223,7 +234,7 @@ button:hover{ border-color: antiquewhite; }
   50% { border-color: transparent; }
 }
 .now-playing {
-  margin: 12.5px;  max-height: 10dvh; overflow: hidden;
+  margin: 12.5px;  min-height: max-content; max-height: 10dvh; overflow: hidden;
   font-size: 1.15rem; font-style: italic;
   text-align: left;
 }

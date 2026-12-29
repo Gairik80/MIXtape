@@ -135,8 +135,9 @@ function createYTPlayer() {
         ytReady = true;
         ytPlayer.setVolume(volumeSlider.value);
         const options = { listType: 'playlist', list: pendingPlaylistId };
-        if (autoPlayOnReady) ytPlayer.loadPlaylist(options);   // user clicked Load
-        else ytPlayer.cuePlaylist(options);                    // first page load
+        if (autoPlayOnReady) ytPlayer.loadPlaylist(options);
+        else ytPlayer.cuePlaylist(options);
+        showPlaylistName(pendingPlaylistId);
       },
       onStateChange: onYTStateChange,
       onError: onYTError
@@ -266,19 +267,15 @@ function extractPlaylistId(url) {
 }
 
 function loadPlaylistFromInput() {
-  console.log('Load clicked:', ytPlaylistUrlInput.value);
   const playlistId = extractPlaylistId(ytPlaylistUrlInput.value.trim());
-
   if (!playlistId) {
-    showToast('Could not find a playlist ID in that link. Make sure it includes "?list=..."');
+    alert('Could not find a playlist ID in that link. Make sure it includes "?list=..."');
     return;
   }
 
-  console.log('Loading playlist:', playlistId);
   player.pause();
   errorSkips = 0;
   renderedYtList = '';
-
   pendingPlaylistId = playlistId;
   autoPlayOnReady = true;
 
@@ -287,7 +284,6 @@ function loadPlaylistFromInput() {
     ytPlayer.destroy();
     ytPlayer = null;
     playlistEl.innerHTML = '';
-
     if (!document.getElementById('youtube-player')) {
       const div = document.createElement('div');
       div.id = 'youtube-player';
@@ -303,6 +299,22 @@ loadYtPlaylistBtn.addEventListener('click', loadPlaylistFromInput);
 ytPlaylistUrlInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') loadPlaylistFromInput();
 });
+
+// Youtube Playlist Name --------------------------------------------------------------
+async function showPlaylistName(id) {
+  const title = document.getElementById('playlistName');
+  const maker = document.getElementById('playlistMaker');
+  try {
+    const url = `https://www.youtube.com/playlist?list=${id}`;
+    const r = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);
+    const data = await r.json();
+    title.textContent = data.title;
+    maker.textContent = data.author_name ? `by ${data.author_name}` : '';
+  } catch {
+    title.textContent = 'Your Favourite Songs!';
+    maker.textContent = '';
+  }
+}
 
 // Youtube Progress Bar JS ------------------------------------------------------------
 const timeCurrent = document.getElementById('timeCurrent');

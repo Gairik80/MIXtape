@@ -101,6 +101,7 @@ modeYouTubeBtn.addEventListener('click', () => setMode('youtube'));
 const DEFAULT_YT_PLAYLIST_ID = 'PLC4dzH2q2JVg';
 
 let pendingPlaylistId = DEFAULT_YT_PLAYLIST_ID;
+let autoPlayOnReady = false;
 let errorSkips = 0;
 let renderedYtList = '';
 
@@ -133,7 +134,9 @@ function createYTPlayer() {
       onReady: () => {
         ytReady = true;
         ytPlayer.setVolume(volumeSlider.value);
-        ytPlayer.cuePlaylist({ listType: 'playlist', list: pendingPlaylistId });
+        const options = { listType: 'playlist', list: pendingPlaylistId };
+        if (autoPlayOnReady) ytPlayer.loadPlaylist(options);   // user clicked Load
+        else ytPlayer.cuePlaylist(options);                    // first page load
       },
       onStateChange: onYTStateChange,
       onError: onYTError
@@ -143,12 +146,21 @@ function createYTPlayer() {
 
 function onYTError(event) {
   console.log('YouTube playback error code:', event.data);
-  // 100 = removed/private, 101/150 = embedding blocked → skip that track.
-  // 2 = invalid playlist ID → skipping won't help, so don't.
-  if ([100, 101, 150].includes(event.data) && errorSkips < 5) {
-    errorSkips++;
-    isChangingSong = true;
-    ytPlayer.nextVideo();
+
+  if (event.data === 2) {
+    alert("Couldn't load that playlist. Check that the link is correct and the playlist is Public or Unlisted.");
+    return;
+  }
+  
+  // 100 = removed/private, 101/150 = embedding blocked
+  if ([100, 101, 150].includes(event.data)) {
+    if (errorSkips < 5) {
+      errorSkips++;
+      isChangingSong = true;
+      ytPlayer.nextVideo();
+    } else {
+      alert("This playlist can't be played here. It may be private, a YouTube Mix, or its videos block embedding.");
+    }
   }
 }
 
@@ -187,6 +199,7 @@ function onYTStateChange(event) {
 }
 
 // --- YouTube tracks in the sidebar ---
+const ytTitleCache = {};
 
 async function ytTitle(id) {
   if (ytTitleCache[id]) return ytTitleCache[id];
@@ -252,7 +265,8 @@ function extractPlaylistId(url) {
   return match ? match[1] : null;
 }
 
-loadYtPlaylistBtn.addEventListener('click', () => {
+function loadPlaylistFromInput() {
+  console.log('Load clicked:', ytPlaylistUrlInput.value);
   const playlistId = extractPlaylistId(ytPlaylistUrlInput.value.trim());
 
   if (!playlistId) {
@@ -260,45 +274,36 @@ loadYtPlaylistBtn.addEventListener('click', () => {
     return;
   }
 
+  console.log('Loading playlist:', playlistId);
   player.pause();
   errorSkips = 0;
   renderedYtList = '';
 
+  pendingPlaylistId = playlistId;
+  autoPlayOnReady = true;
+
   if (ytReady) {
-    ytPlayer.loadPlaylist({ listType: 'playlist', list: playlistId, index: 0 });
+    ytReady = false;
+    ytPlayer.destroy();
+    ytPlayer = null;
+    playlistEl.innerHTML = '';
+
+    if (!document.getElementById('youtube-player')) {
+      const div = document.createElement('div');
+      div.id = 'youtube-player';
+      document.body.appendChild(div);
+    }
+    createYTPlayer();
   } else {
-    pendingPlaylistId = playlistId; // used as soon as the player is ready
     loadYouTubeAPI();
   }
+}
+
+loadYtPlaylistBtn.addEventListener('click', loadPlaylistFromInput);
+ytPlaylistUrlInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') loadPlaylistFromInput();
 });
 
-const ytTitleCache = {};
-async function ytTitle(id) {
-  if (ytTitleCache[id]) return ytTitleCache[id];
-  try {
-    const r = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
-    ytTitleCache[id] = (await r.json()).title;
-  } catch { ytTitleCache[id] = 'Track'; }
-  return ytTitleCache[id];
-}
-
-function renderYtPlaylist() {
-  const ids = ytPlayer && ytPlayer.getPlaylist();
-  if (!ids || ids.join() === renderedYtList) return;
-  renderedYtList = ids.join();
-  playlistEl.innerHTML = '';
-  ids.forEach((id, i) => {
-    const li = document.createElement('li');
-    li.textContent = `Track ${i + 1}`;
-    li.addEventListener('click', () => {
-      isChangingSong = true;
-      ytPlayer.playVideoAt(i);
-      closeSidebarFn();
-    });
-    playlistEl.appendChild(li);
-    ytTitle(id).then(t => (li.textContent = t));
-  });
-}
 // Youtube Progress Bar JS ------------------------------------------------------------
 const timeCurrent = document.getElementById('timeCurrent');
 const timeTotal = document.getElementById('timeTotal');

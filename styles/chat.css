@@ -1,16 +1,15 @@
 iframe { border: none; }
 ._btn,.room_btn{
-  background-color: whitesmoke; color: black;
+  background-color: whitesmoke; color: black;  box-shadow: none;
   border: none; border-radius: 8px;
-  height: 50px; width: fit-content; min-width: 50px; padding: 10px;
+  height: 50px; min-width: 50px; padding: 10px;
   
-  font-family: 'Space-Mono', monospace; font-size: 1rem; cursor: pointer;
+  font-family: 'Space Mono', monospace; font-size: 1rem; cursor: pointer;
 }
 .x_btn { 
   margin-right: 15px;
   background: transparent; color: whitesmoke; 
-  border: none; 
-  box-shadow: none; 
+  border: none; box-shadow: none; 
   
   font-size: 1.5rem; 
   cursor: pointer; 
@@ -25,7 +24,7 @@ iframe { border: none; }
   cursor: pointer;
 }
 .signout_btn { background-color: transparent; color: whitesmoke; }
-.create_room_btn{ width:max-content;}
+.create_room_btn{ width:fit-content;}
 .room_btn{ padding: 0; padding-inline: 15px; }
 /* closed: only the button size, no background */
 

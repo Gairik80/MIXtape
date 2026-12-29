@@ -24,12 +24,12 @@ iframe { border: none; }
   cursor: pointer;
 }
 .signout_btn { background-color: transparent; color: whitesmoke; }
-.create_room_btn{ width:min-content;}
+.create_room_btn{ width: max-content;}
 .room_btn{ padding: 0; padding-inline: 15px; }
 /* closed: only the button size, no background */
 
 #chat-window {
-  position: fixed; z-index: 10;
+  position: fixed; z-index: 10; aspect-ratio: auto;
   top: 50%; left: max(50%, min(calc(50% + 675px), calc(100% - 270px))); transform: translate(-50%, -50%);
   width: 50px; height: 50px; overflow: hidden;
   border: none; border-radius: 0.75rem; outline: none;

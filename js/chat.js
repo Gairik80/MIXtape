@@ -1,9 +1,9 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut }
-  from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { getFirestore, collection, doc, getDoc, setDoc, addDoc, query, orderBy,
-  limitToLast, onSnapshot, serverTimestamp }
-  from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, query, orderBy, limitToLast, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+
+// For the Real-time Song Sync
+import { startSync, stopSync } from './sync.js';
 
 const app = initializeApp({
   apiKey: "AIzaSyAyTsf5foETQMhMIWqhhTRzZY3ygChdZQk",
@@ -30,6 +30,9 @@ function show() {
 }
 
 function leave() {
+
+  stopSync();
+
   stop?.();
   stop = room = null;
   $('messages').replaceChildren();
@@ -38,6 +41,9 @@ function leave() {
 
 function enter(code) {
   room = code;
+
+  startSync(code);
+
   show();
   let firstLoad = true;   // resets each time you join a room
   const q = query(collection(db, 'rooms', code, 'messages'), orderBy('createdAt'), limitToLast(25));
@@ -90,7 +96,10 @@ $('signout').onclick = () => signOut(auth);
 $('create').onclick = async () => {
   const code = Math.random().toString(36).slice(2, 8).toUpperCase();
   try {
-    await setDoc(doc(db, 'rooms', code), { createdAt: serverTimestamp() });
+    await setDoc(doc(db, 'rooms', code), {
+      hostUid: auth.currentUser.uid,   // the creator is the host
+      createdAt: serverTimestamp()
+    });
     enter(code);
   } catch { fail(); }
 };

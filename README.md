@@ -79,7 +79,6 @@ Anyone signed in who has a room code can join it.
 ## 👤 Made by
 
 **Gairik Chakraborty** · [@Gairik80](https://github.com/Gairik80)
-**Debanjana Roy Chowdhury** . [@debanjana-rc](https://github.com/debanjana-rc)
 
 <div align="center">
 

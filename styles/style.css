@@ -170,6 +170,15 @@ footer{
 .reel-left  { left: 85px;   animation: spin1 2s linear infinite;}
 .reel-right { right: 85px;  animation: spin2 2s linear infinite;}
 
+#youtube-player {
+  position: fixed;
+  left: 24px; bottom: 24px;
+  width: 200px; height: 200px;
+  border: 2px solid crimson; border-radius: 12px;
+  box-sizing: content-box;
+  z-index: 5;
+}
+
 /* THE BUTTONS --------------------------------------------------------------------*/
 .Buttons{
     /* background-color:#f12829; */

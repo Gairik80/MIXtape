@@ -98,7 +98,7 @@ modeLocalBtn.addEventListener('click', () => setMode('local'));
 modeYouTubeBtn.addEventListener('click', () => setMode('youtube'));
 
 // --- YOUTUBE SETUP ---------------------------------------------------------------
-const DEFAULT_YT_PLAYLIST_ID = 'PLC4dzH2q2JVg';
+const DEFAULT_YT_PLAYLIST_ID = 'PL1gfuz7ZYcaM2Z7sCGOWORCF0CGmonzOv';
 
 let pendingPlaylistId = DEFAULT_YT_PLAYLIST_ID;
 let autoPlayOnReady = false;
@@ -128,8 +128,16 @@ function loadYouTubeAPI() {
 function createYTPlayer() {
   if (ytPlayer) return;
   ytPlayer = new YT.Player('youtube-player', {
-    height: '1',
-    width: '1',
+    height: '200',
+    width: '200',
+
+    playerVars: {
+      controls: 0,
+      disablekb: 1,
+      playsinline: 1,
+      rel: 0
+    },
+
     events: {
       onReady: () => {
         ytReady = true;

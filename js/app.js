@@ -104,6 +104,7 @@ let pendingPlaylistId = DEFAULT_YT_PLAYLIST_ID;
 let autoPlayOnReady = false;
 let errorSkips = 0;
 let renderedYtList = '';
+let shuffledYtList = '';
 
 const ytLinkInput = document.getElementById('ytLinkInput');
 const ytPlaylistUrlInput = document.getElementById('ytPlaylistUrl');
@@ -197,6 +198,13 @@ function onYTStateChange(event) {
       renderYtPlaylist();
       highlightYtTrack();
     }
+
+    if (shuffleMode && renderedYtList !== shuffledYtList) {
+      shuffledYtList = renderedYtList;
+      applyYtShuffle();
+      setTimeout(() => (shuffledYtList = renderedYtList), 600);
+    }
+
   }
   else if (event.data === YT.PlayerState.PAUSED && !isChangingSong) {
     reels.forEach(r => r.style.animationPlayState = 'paused');
@@ -556,13 +564,18 @@ const shuffleBtn = document.getElementById('shuffleBtn');
 let shuffleMode = false;
 let shuffledOrder = [];
 
+function applyYtShuffle() {
+  if (!ytReady || !ytPlayer.getPlaylist()?.length) return;
+  ytPlayer.setShuffle(shuffleMode);
+  setTimeout(renderYtPlaylist, 500);   // redraw the sidebar in the new order
+}
+
 shuffleBtn.addEventListener('click', () => {
   shuffleMode = !shuffleMode;
   shuffleBtn.classList.toggle('active', shuffleMode);
 
-  if (shuffleMode) {
-    shuffledOrder = generateShuffledOrder();
-  }
+  if (shuffleMode) shuffledOrder = generateShuffledOrder();
+  if (sourceMode === 'youtube') applyYtShuffle();
 });
 
 function generateShuffledOrder() {
